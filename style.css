@@ -1,0 +1,348 @@
+body {
+    /* Imagem de fundo com uma camada preta transparente (70%) para dar contraste */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('assets/images/background-cassino.png');
+    
+    background-size: cover;       /* Faz a imagem ocupar a tela toda */
+    background-position: center;  /* Centraliza a imagem */
+    background-attachment: fixed; /* A imagem não corre quando você rola a página */
+    background-repeat: no-repeat;
+    
+    color: #ffd700;
+    font-family: 'Poppins', sans-serif; /* Fonte mais moderna */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+/* Pequeno ajuste no container para ele "saltar" do fundo */
+.casino-container {
+    text-align: center;
+    background: rgba(45, 45, 45, 0.9); /* Um pouco de transparência para o fundo aparecer levemente */
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 5px solid #b8860b;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(184, 134, 11, 0.4);
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px); /* Efeito de vidro embaçado (muito moderno!) */
+}
+
+/* Banner Horizontal */
+.top-banner {
+    width: 100%;
+    background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+    color: #000;
+    text-align: center;
+    padding: 15px 0;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+}
+
+/* style.css - ADICIONANDO NEON NA BORDA EXTERNA */
+
+.casino-container {
+    /* Mantendo suas configurações atuais... */
+    text-align: center;
+    background: rgba(45, 45, 45, 0.9);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 5px solid #b8860b;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+    
+    /* MÁGICA DO NEON - Multiplas camadas de box-shadow */
+    box-shadow: 
+        0 0 10px #ffd700,   /* Camada 1: Amarelo central */
+        0 0 20px #ffd700,   /* Camada 2: Amarelo médio */
+        0 0 40px #ffd700,   /* Camada 3: Amarelo largo */
+        0 0 80px #b8860b,   /* Camada 4: Amarelo-Ouro bem largo (aura) */
+        0 0 120px #b8860b;  /* Camada 5: Amarelo-Ouro externo */
+}
+
+/* style.css - ATUALIZADO PARA REALISMO */
+
+/* 1. O CONTAINER DOS SLOTS (A moldura de metal chrome) */
+.slots {
+    /* Mantendo suas configurações atuais de metal... */
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #e6e6e6, #a3a3a3);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #8a8a8a;
+    
+    /* MÁGICA DO NEON - Multiplas camadas de sombra azul ciano */
+    box-shadow: 
+        5px 5px 10px rgba(0,0,0,0.5), /* Sombra externa de metal */
+        inset 1px 1px 2px rgba(255,255,255,0.8), /* Brilho de metal */
+        inset -1px -1px 2px rgba(0,0,0,0.3), /* Sombra de metal */
+        0 0 10px #00ffff,   /* Camada 1: Ciano central */
+        0 0 20px #00ffff,   /* Camada 2: Ciano médio */
+        0 0 40px #00ffff,   /* Camada 3: Ciano largo */
+        0 0 80px #00cccc;   /* Camada 4: Ciano escuro externo */
+}
+
+/* 2. O ROLO INDIVIDUAL (O efeito de profundidade e vidro) */
+.reel {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    
+    /* Mantendo a sua imagem e animação */
+    background-image: url('assets/images/reels-symbols.png');
+    background-repeat: repeat-y;
+    background-position: 0 0;
+    background-size: 100px 500px;
+    background-color: #fff;
+    
+    /* Importante para os efeitos de pseudo-elementos funcionarem */
+    position: relative; 
+    
+    /* Efeito de profundidade: Sombra interna pesada */
+    box-shadow: 
+        inset 0 10px 15px rgba(0,0,0,0.6), 
+        inset 0 -10px 15px rgba(0,0,0,0.6);
+    
+    /* Borda fina para separar do metal */
+    border: 2px solid #555;
+    
+    /* Garante animação suave */
+    transition: background-position 0.5s ease-out;
+}
+
+/* 3. O EFEITO DE VIDRO E REFLEXO (A 'mágica' final) */
+/* Vamos usar o ::after para criar uma camada transparente de reflexo */
+.reel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Gradiente que simula a curvatura do vidro */
+    background: linear-gradient(to bottom, 
+        rgba(255, 255, 255, 0.4) 0%, /* Brilho no topo */
+        rgba(255, 255, 255, 0.1) 20%, /* Corpo transparente */
+        rgba(255, 255, 255, 0.0) 50%, /* Meio transparente */
+        rgba(0, 0, 0, 0.1) 80%,       /* Sombra sutil embaixo */
+        rgba(0, 0, 0, 0.3) 100%       /* Sombra curva na base */
+    );
+    
+    border-radius: 5px;
+    /* Faz o reflexo não atrapalhar os cliques, se precisasse */
+    pointer-events: none; 
+}
+
+.reel::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, 
+        rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 25%, 
+        rgba(0,0,0,0) 75%, rgba(0,0,0,0.5) 100%);
+}
+
+.animar-veloz {
+    animation: girarBackground 0.1s linear infinite;
+}
+
+@keyframes girarBackground {
+    from { background-position: 0 0; }
+    to { background-position: 0 -500px; }
+}
+
+/* Botão Principal */
+button#spin-button {
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    background: linear-gradient(to bottom, #e0e0e0, #a0a0a0);
+    border: 2px solid #808080;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 4px 0 #666;
+}
+
+button#spin-button:active { transform: translateY(2px); box-shadow: 0 2px 0 #666; }
+button#spin-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Cards Inferiores */
+.extras-container {
+    display: flex;
+    gap: 20px;
+    max-width: 800px;
+    width: 90%;
+}
+
+.card {
+    background: #1e1e1e;
+    border: 1px solid #b8860b;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+}
+
+.btn-card {
+    background: #ffd700;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+h1 {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700; /* Brilho neon dourado */
+    margin-bottom: 30px;
+}
+/* style.css - ESTILIZANDO O LETREIRO NEON */
+
+.jackpot-sign {
+    display: block;
+    position: relative;
+    width: 250px;
+    margin: 0 auto 30px auto;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    /* Neon Amarelo Intenso na placa */
+    border: 3px solid #ff0;
+    box-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+}
+
+.jackpot-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    /* Texto Neon Amarelo */
+    text-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+    
+    /* Adicionando a animação de piscar */
+    animation: piscar 1s infinite alternate;
+}
+
+.sign-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Aura do neon */
+    box-shadow: 
+        0 0 100px #ff0, 
+        0 0 150px #ff0, 
+        0 0 200px #f90;
+    border-radius: 10px;
+    opacity: 0.3; /* Mais suave */
+    pointer-events: none;
+}
+/* style.css - ESTILIZANDO O LETREIRO NEON */
+
+.jackpot-sign {
+    display: block;
+    position: relative;
+    width: 250px;
+    margin: 0 auto 30px auto;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    /* Neon Amarelo Intenso na placa */
+    border: 3px solid #ff0;
+    box-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+}
+
+.jackpot-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    /* Texto Neon Amarelo */
+    text-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+    
+    /* Adicionando a animação de piscar */
+    animation: piscar 1s infinite alternate;
+}
+
+.sign-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Aura do neon */
+    box-shadow: 
+        0 0 100px #ff0, 
+        0 0 150px #ff0, 
+        0 0 200px #f90;
+    border-radius: 10px;
+    opacity: 0.3; /* Mais suave */
+    pointer-events: none;
+}
+
+.jackpot-sign {
+    display: block;
+    position: relative;
+    width: 250px;
+    margin: 0 auto 30px auto;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    /* Neon Amarelo Intenso na placa */
+    border: 3px solid #ff0;
+    box-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+}
+
+.jackpot-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    /* Texto Neon Amarelo */
+    text-shadow: 
+        0 0 10px #ff0, 
+        0 0 20px #ff0, 
+        0 0 40px #f90;
+    
+    /* Adicionando a animação de piscar */
+    animation: piscar 1s infinite alternate;
+}
+
+.sign-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Aura do neon */
+    box-shadow: 
+        0 0 100px #ff0, 
+        0 0 150px #ff0, 
+        0 0 200px #f90;
+    border-radius: 10px;
+    opacity: 0.3; /* Mais suave */
+    pointer-events: none;
+}
+
+/* A ANIMAÇÃO QUE FAZ PISCAR */
+@keyframes piscar {
+    0% { opacity: 1; text-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 40px #f90; }
+    10% { opacity: 0.5; text-shadow: none; }
+    12% { opacity: 1; text-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 40px #f90; }
+    80% { opacity: 1; text-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 40px #f90; }
+    82% { opacity: 0.2; text-shadow: none; }
+    100% { opacity: 1; text-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 40px #f90; }
+}
